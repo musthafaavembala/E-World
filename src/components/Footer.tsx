@@ -77,12 +77,12 @@ export const Footer: React.FC = () => (
       <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-brand-border pt-4 sm:flex-row">
         <span>&copy; 2026 E WORLD</span>
         <a
-          href="https://devlophic.vercel.app"
+          href="https://byqodx.vercel.app"
           target="_blank"
           rel="noopener noreferrer"
           className="transition-colors hover:text-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan rounded"
         >
-          @devlophic
+          @ByqodX
         </a>
       </div>
     </div>
