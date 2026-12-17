@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { servicesData, ServiceItem } from '../data/servicesData';
 import { Phone, CheckCircle2, AlertCircle, MessageCircle } from 'lucide-react';
+import { Reveal } from './Reveal';
 
 interface BookingSectionProps {
   prefilledService?: ServiceItem | null;
@@ -123,25 +124,35 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
   };
 
   return (
-    <section id="book" className="py-8 sm:py-10">
+    <section id="book" className="bg-[#FFFFFF] py-14 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">Booking</h2>
+        <Reveal>
+          <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#173B30]">
+            WhatsApp Enquiry
+          </span>
+          <h2 className="mt-2 font-display text-2xl font-extrabold tracking-[-0.025em] text-[#181816] sm:text-4xl">
+            Booking
+          </h2>
+        </Reveal>
 
         {/* Booking Card */}
-        <div className="mt-4 rounded-2xl border border-white/10 bg-brand-card/70 p-4 sm:p-6">
+        <div className="mt-6 rounded-2xl border border-[#E4E4DE] bg-[#FFFFFF] p-5 shadow-subtle sm:mt-8 sm:p-8">
           {submitted ? (
-            <div className="py-8 sm:py-12 text-center flex flex-col items-center" role="status" aria-live="polite">
-              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center mb-5 sm:mb-6">
-                <CheckCircle2 className="w-7 h-7 sm:w-8 sm:h-8" />
+            <div className="flex flex-col items-center py-8 text-center sm:py-10" role="status" aria-live="polite">
+              <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#EDF3F0] text-[#173B30]">
+                <CheckCircle2 className="h-7 w-7" strokeWidth={1.5} />
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-white">Opening WhatsApp...</h3>
-              <p className="mt-2 text-sm text-brand-muted max-w-md">
+              <h3 className="font-display text-xl font-bold text-[#181816] sm:text-2xl">
+                Opening WhatsApp...
+              </h3>
+              <p className="mt-2 max-w-md text-sm leading-[1.65] text-[#62625C]">
                 Your enquiry is ready in WhatsApp. Tap send to contact the team.
               </p>
-              <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center w-full sm:w-auto">
+              <div className="mt-6 flex w-full flex-col justify-center gap-3 sm:mt-8 sm:w-auto sm:flex-row">
                 <button
+                  type="button"
                   onClick={() => setSubmitted(false)}
-                  className="w-full sm:w-auto px-5 sm:px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-white/10 hover:bg-white/15 border border-white/10 transition"
+                  className="w-full rounded-full border border-[#E4E4DE] bg-white px-5 py-2.5 text-xs font-semibold text-[#181816] transition-all duration-200 hover:bg-[#F9F9F6] active:scale-[0.98] sm:w-auto"
                 >
                   Book Another Service
                 </button>
@@ -149,27 +160,27 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                   href={submittedWhatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto px-5 sm:px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white gradient-cool hover:brightness-110 transition flex items-center justify-center gap-2"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#181816] px-5 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-[#173B30] active:scale-[0.98] sm:w-auto"
                 >
-                  <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                  <MessageCircle className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
                   <span>Open WhatsApp</span>
                 </a>
                 <a
                   href="tel:+918157001618"
-                  className="w-full sm:w-auto px-5 sm:px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-white/10 hover:bg-white/15 border border-white/10 transition flex items-center justify-center gap-2"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#E4E4DE] bg-[#F9F9F6] px-5 py-2.5 text-xs font-semibold text-[#181816] transition-all duration-200 hover:bg-[#F2F2EC] active:scale-[0.98] sm:w-auto"
                 >
-                  <Phone className="w-3.5 h-3.5 shrink-0" />
+                  <Phone className="h-3.5 w-3.5 shrink-0 text-[#173B30]" strokeWidth={1.5} />
                   <span>Call Us Directly</span>
                 </a>
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate className="space-y-4">
+            <form onSubmit={handleSubmit} noValidate className="space-y-5">
               {/* Row 1: Name and Phone */}
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="name" className="mb-1.5 block text-xs font-semibold text-brand-soft">
-                    Customer Name <span className="text-brand-cyan">*</span>
+                  <label htmlFor="name" className="mb-1.5 block text-xs font-semibold text-[#181816]">
+                    Customer Name <span className="text-[#173B30]">*</span>
                   </label>
                   <input
                     id="name"
@@ -184,21 +195,21 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                       if (errors.name) setErrors((previousErrors) => ({ ...previousErrors, name: '' }));
                     }}
                     placeholder="Your name"
-                    className={`w-full rounded-lg bg-brand-surface/90 px-3.5 py-2.5 text-sm text-white placeholder-brand-muted/60 border focus:outline-none focus:ring-2 focus:ring-brand-cyan transition ${
-                      errors.name ? 'border-rose-500 ring-1 ring-rose-500' : 'border-white/10 focus:border-transparent'
+                    className={`w-full rounded-md border bg-[#F9F9F6] px-3.5 py-2.5 text-sm text-[#181816] placeholder-[#62625C]/60 transition focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#173B30] ${
+                      errors.name ? 'border-rose-600 ring-1 ring-rose-600' : 'border-[#E4E4DE]'
                     }`}
                   />
                   {errors.name && (
-                    <div className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-400">
-                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                    <div className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-600">
+                      <AlertCircle className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
                       <span id="name-error">{errors.name}</span>
                     </div>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="phone" className="mb-1.5 block text-xs font-semibold text-brand-soft">
-                    Phone Number <span className="text-brand-cyan">*</span>
+                  <label htmlFor="phone" className="mb-1.5 block text-xs font-semibold text-[#181816]">
+                    Phone Number <span className="text-[#173B30]">*</span>
                   </label>
                   <input
                     id="phone"
@@ -214,13 +225,13 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                       if (errors.phone) setErrors((previousErrors) => ({ ...previousErrors, phone: '' }));
                     }}
                     placeholder="10-digit number"
-                    className={`w-full rounded-lg bg-brand-surface/90 px-3.5 py-2.5 text-sm text-white placeholder-brand-muted/60 border focus:outline-none focus:ring-2 focus:ring-brand-cyan transition ${
-                      errors.phone ? 'border-rose-500 ring-1 ring-rose-500' : 'border-white/10 focus:border-transparent'
+                    className={`w-full rounded-md border bg-[#F9F9F6] px-3.5 py-2.5 text-sm text-[#181816] placeholder-[#62625C]/60 transition focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#173B30] ${
+                      errors.phone ? 'border-rose-600 ring-1 ring-rose-600' : 'border-[#E4E4DE]'
                     }`}
                   />
                   {errors.phone && (
-                    <div className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-400">
-                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                    <div className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-600">
+                      <AlertCircle className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
                       <span id="phone-error">{errors.phone}</span>
                     </div>
                   )}
@@ -229,18 +240,18 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
 
               {/* Row 2: Appliance Category Selection */}
               <fieldset>
-                <legend className="mb-1.5 block text-xs font-semibold text-brand-soft">
-                  Appliance <span className="text-brand-cyan">*</span>
+                <legend className="mb-1.5 block text-xs font-semibold text-[#181816]">
+                  Appliance <span className="text-[#173B30]">*</span>
                 </legend>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-2.5">
                   <button
                     type="button"
                     onClick={() => handleCategoryChange('Air Conditioner')}
                     aria-pressed={category === 'Air Conditioner'}
-                    className={`rounded-lg border px-2 py-2.5 text-xs font-semibold transition flex items-center justify-center gap-1.5 ${
+                    className={`flex items-center justify-center gap-1.5 rounded-md border px-3 py-2.5 text-xs font-semibold transition-colors duration-200 active:scale-[0.98] ${
                       category === 'Air Conditioner'
-                        ? 'bg-brand-blue/20 border-brand-cyan text-white shadow-glow-blue'
-                        : 'bg-brand-surface/50 border-white/10 text-brand-muted hover:text-white hover:border-white/20'
+                        ? 'border-[#173B30] bg-[#EDF3F0] text-[#173B30]'
+                        : 'border-[#E4E4DE] bg-[#F9F9F6] text-[#62625C] hover:border-[#C5C5BE] hover:text-[#181816]'
                     }`}
                   >
                     <span>Air Conditioner</span>
@@ -250,10 +261,10 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     type="button"
                     onClick={() => handleCategoryChange('Washing Machine')}
                     aria-pressed={category === 'Washing Machine'}
-                    className={`rounded-lg border px-2 py-2.5 text-xs font-semibold transition flex items-center justify-center gap-1.5 ${
+                    className={`flex items-center justify-center gap-1.5 rounded-md border px-3 py-2.5 text-xs font-semibold transition-colors duration-200 active:scale-[0.98] ${
                       category === 'Washing Machine'
-                        ? 'bg-brand-blue/20 border-brand-cyan text-white shadow-glow-blue'
-                        : 'bg-brand-surface/50 border-white/10 text-brand-muted hover:text-white hover:border-white/20'
+                        ? 'border-[#173B30] bg-[#EDF3F0] text-[#173B30]'
+                        : 'border-[#E4E4DE] bg-[#F9F9F6] text-[#62625C] hover:border-[#C5C5BE] hover:text-[#181816]'
                     }`}
                   >
                     <span>Washing Machine</span>
@@ -262,10 +273,10 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
               </fieldset>
 
               {/* Row 3: Specific Service & Location */}
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="service" className="mb-1.5 block text-xs font-semibold text-brand-soft">
-                    Service <span className="text-brand-cyan">*</span>
+                  <label htmlFor="service" className="mb-1.5 block text-xs font-semibold text-[#181816]">
+                    Service <span className="text-[#173B30]">*</span>
                   </label>
                   <select
                     id="service"
@@ -276,27 +287,27 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                       setService(e.target.value);
                       if (errors.service) setErrors((previousErrors) => ({ ...previousErrors, service: '' }));
                     }}
-                    className={`w-full rounded-lg border bg-brand-surface/90 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-brand-cyan transition ${
-                      errors.service ? 'border-rose-500 ring-1 ring-rose-500' : 'border-white/10'
+                    className={`w-full rounded-md border bg-[#F9F9F6] px-3.5 py-2.5 text-sm text-[#181816] transition focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#173B30] ${
+                      errors.service ? 'border-rose-600 ring-1 ring-rose-600' : 'border-[#E4E4DE]'
                     }`}
                   >
                     {availableServices.map((s) => (
-                      <option key={s.id} value={s.title} className="bg-brand-midnight text-white">
+                      <option key={s.id} value={s.title}>
                         {s.title}
                       </option>
                     ))}
                   </select>
                   {errors.service && (
-                    <div className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-400">
-                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                    <div className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-600">
+                      <AlertCircle className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
                       <span id="service-error">{errors.service}</span>
                     </div>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="location" className="mb-1.5 block text-xs font-semibold text-brand-soft">
-                    Location <span className="text-brand-cyan">*</span>
+                  <label htmlFor="location" className="mb-1.5 block text-xs font-semibold text-[#181816]">
+                    Location <span className="text-[#173B30]">*</span>
                   </label>
                   <select
                     id="location"
@@ -307,26 +318,22 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                       setLocation(e.target.value);
                       if (errors.location) setErrors((previousErrors) => ({ ...previousErrors, location: '' }));
                     }}
-                    className={`w-full rounded-lg bg-brand-surface/90 px-3.5 py-2.5 text-sm text-white border focus:outline-none focus:ring-2 focus:ring-brand-cyan transition ${
-                      errors.location ? 'border-rose-500 ring-1 ring-rose-500' : 'border-white/10'
+                    className={`w-full rounded-md border bg-[#F9F9F6] px-3.5 py-2.5 text-sm text-[#181816] transition focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#173B30] ${
+                      errors.location ? 'border-rose-600 ring-1 ring-rose-600' : 'border-[#E4E4DE]'
                     }`}
                   >
-                    <option value="" disabled className="bg-brand-midnight text-brand-muted">
+                    <option value="" disabled>
                       Select your location
                     </option>
-                    <option value="Parappanangadi" className="bg-brand-midnight text-white">
-                      Parappanangadi
-                    </option>
-                    <option value="Kondotty" className="bg-brand-midnight text-white">
-                      Kondotty
-                    </option>
-                    <option value="Nearby Area (Confirm on WhatsApp)" className="bg-brand-midnight text-white">
+                    <option value="Parappanangadi">Parappanangadi</option>
+                    <option value="Kondotty">Kondotty</option>
+                    <option value="Nearby Area (Confirm on WhatsApp)">
                       Nearby Area (Confirm on WhatsApp)
                     </option>
                   </select>
                   {errors.location && (
-                    <div className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-400">
-                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                    <div className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-600">
+                      <AlertCircle className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
                       <span id="location-error">{errors.location}</span>
                     </div>
                   )}
@@ -335,8 +342,8 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
 
               {/* Row 4: Preferred Date (Optional) */}
               <div>
-                <label htmlFor="date" className="mb-1.5 block text-xs font-semibold text-brand-soft">
-                  Preferred date <span className="text-brand-muted font-normal">(optional)</span>
+                <label htmlFor="date" className="mb-1.5 block text-xs font-semibold text-[#181816]">
+                  Preferred date <span className="font-normal text-[#62625C]">(optional)</span>
                 </label>
                 <input
                   id="date"
@@ -349,13 +356,13 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     setDate(e.target.value);
                     if (errors.date) setErrors((previousErrors) => ({ ...previousErrors, date: '' }));
                   }}
-                  className={`w-full rounded-lg bg-brand-surface/90 px-3.5 py-2.5 text-sm text-white border focus:outline-none focus:ring-2 focus:ring-brand-cyan transition ${
-                    errors.date ? 'border-rose-500 ring-1 ring-rose-500' : 'border-white/10'
+                  className={`w-full rounded-md border bg-[#F9F9F6] px-3.5 py-2.5 text-sm text-[#181816] transition focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#173B30] ${
+                    errors.date ? 'border-rose-600 ring-1 ring-rose-600' : 'border-[#E4E4DE]'
                   }`}
                 />
                 {errors.date && (
-                  <div className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-400">
-                    <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                  <div className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-600">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
                     <span id="date-error">{errors.date}</span>
                   </div>
                 )}
@@ -363,30 +370,29 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
 
               {/* Row 5: Additional Message (Optional) */}
               <div>
-                <label htmlFor="message" className="mb-1.5 block text-xs font-semibold text-brand-soft">
-                  Problem details <span className="text-brand-muted font-normal">(optional)</span>
+                <label htmlFor="message" className="mb-1.5 block text-xs font-semibold text-[#181816]">
+                  Problem details <span className="font-normal text-[#62625C]">(optional)</span>
                 </label>
                 <textarea
                   id="message"
-                  rows={2}
+                  rows={3}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Briefly describe the issue"
-                  className="w-full rounded-lg border border-white/10 bg-brand-surface/90 px-3.5 py-2.5 text-sm text-white placeholder-brand-muted/60 focus:outline-none focus:ring-2 focus:ring-brand-cyan transition"
+                  className="w-full rounded-md border border-[#E4E4DE] bg-[#F9F9F6] px-3.5 py-2.5 text-sm text-[#181816] placeholder-[#62625C]/60 transition focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#173B30]"
                 />
               </div>
 
               {/* Submit CTA Button */}
-              <div className="pt-2">
+              <div className="pt-1">
                 <button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold text-white gradient-cool shadow-glow-blue hover:brightness-110 active:scale-[0.99] transition"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#181816] px-6 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#173B30] active:scale-[0.98]"
                 >
-                  <MessageCircle className="w-4 h-4 text-emerald-300 shrink-0" />
+                  <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                   <span>Send Enquiry via WhatsApp</span>
                 </button>
               </div>
-
             </form>
           )}
         </div>
